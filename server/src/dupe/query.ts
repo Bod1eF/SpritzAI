@@ -1,9 +1,7 @@
 import pool from '../db.ts';
 import { Dupe } from './types/index.ts';
 
-/**
- * Finds an exact dupe by target fragrance name.
- */
+
 export async function findExactDupe(name: string): Promise<Dupe | null> {
   const result = await pool.query(
     `
@@ -21,9 +19,6 @@ export async function findExactDupe(name: string): Promise<Dupe | null> {
   return result.rows[0] || null;
 }
 
-/**
-* Finds a category-based dupe if no exact match found.
-*/
 export async function findCategoryDupe(category: string): Promise<Dupe | null> {
   const result = await pool.query(
     `
