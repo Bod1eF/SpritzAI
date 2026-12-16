@@ -9,6 +9,7 @@ yarn-error.log*
 
 # Environment files
 .env
+Claude.md
 
 # OS-specific
 .DS_Store

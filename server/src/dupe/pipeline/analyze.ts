@@ -31,10 +31,9 @@ export async function analyzeDupePage(scrapedPage: ProductDetails): Promise<Dupe
       },
     },
   });
-  const text = JSON.parse(response.text ?? '{}');
-  console.log("Dupe Analysis: ", text);
+  const parsed = JSON.parse(response.text ?? '{}');
+  console.log("Dupe Analysis: ", parsed);
   try {
-    const parsed = JSON.parse(text);
     if (!parsed.copy || !parsed.price || !parsed.image) {
       throw new Error('Missing expected keys in Gemini response');
     }
@@ -65,10 +64,9 @@ export async function analyzeFragranceWithGemini(scrapedData: ProductDetails): P
       },
     },
   });
-  const text = JSON.parse(response.text ?? '{}');
-  console.log("Fragrance Analysis: ", text);
+  const parsed = JSON.parse(response.text ?? '{}');
+  console.log("Fragrance Analysis: ", parsed);
   try {
-    const parsed = JSON.parse(text);
     if (!parsed.name || !parsed.category || !parsed.copy || !parsed.price || !parsed.image) {
       throw new Error('Missing expected keys in Gemini response');
     }
