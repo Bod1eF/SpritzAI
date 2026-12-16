@@ -1,5 +1,5 @@
 import pool from '../db.ts';
-import { Dupe } from './types';
+import { Dupe } from './types/index.ts';
 
 /**
  * Finds an exact dupe by target fragrance name.

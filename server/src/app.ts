@@ -3,8 +3,8 @@ import cors from 'cors';
 import dotenv from 'dotenv';
 import swaggerUi from 'swagger-ui-express';
 import { ValidateError } from 'tsoa';
-import { RegisterRoutes } from './generated/routes';
-import swaggerDocument from './generated/swagger.json';
+import { RegisterRoutes } from './generated/routes.ts';
+import swaggerDocument from './generated/swagger.json' with { type: 'json' };
 
 dotenv.config();
 

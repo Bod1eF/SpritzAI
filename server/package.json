@@ -2,7 +2,7 @@
   "name": "fragrance-finder-backend",
   "version": "1.0.0",
   "description": "Express backend for fragrance dupe finder",
-  "main": "server.js",
+  "main": "dist/server.js",
   "type": "module",
   "scripts": {
     "tsoa": "tsoa spec-and-routes",

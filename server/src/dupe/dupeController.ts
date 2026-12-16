@@ -1,6 +1,6 @@
 import { Body, Controller, Post, Response, Route, SuccessResponse } from 'tsoa';
 import { findDupes } from './dupeService.ts';
-import { ErrorResponse, FindDupesRequest, FindDupesResponse, HttpError } from './types';
+import { ErrorResponse, FindDupesRequest, FindDupesResponse, HttpError } from './types/index.ts';
 
 @Route('dupe')
 export class DupeController extends Controller {

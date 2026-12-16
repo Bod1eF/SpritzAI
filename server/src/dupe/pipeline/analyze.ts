@@ -1,5 +1,5 @@
 import { GoogleGenAI } from '@google/genai';
-import { ProductDetails, DupeAnalysis, TargetAnalysis } from '../types';
+import { ProductDetails, DupeAnalysis, TargetAnalysis } from '../types/index.ts';
 import { buildDupePrompt, buildFrangrancePrompt } from '../utils/prompts.ts';
 import dotenv from 'dotenv';
 

@@ -9,6 +9,8 @@
   },
   "routes": {
     "routesDir": "src/generated",
+    "esm": true,
+    "rewriteRelativeImportExtensions": true,
     "basePath": "/api/v1"
   }
 }
