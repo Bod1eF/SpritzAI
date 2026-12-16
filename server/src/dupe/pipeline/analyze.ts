@@ -1,6 +1,6 @@
 import { GoogleGenAI } from '@google/genai';
 import { ProductDetails, DupeAnalysis, TargetAnalysis } from '../types/index.ts';
-import { buildDupePrompt, buildFrangrancePrompt } from '../utils/prompts.ts';
+import { buildDupePrompt, buildFragrancePrompt } from '../utils/prompts.ts';
 import dotenv from 'dotenv';
 
 dotenv.config();
@@ -20,6 +20,7 @@ export async function analyzeDupePage(scrapedPage: ProductDetails): Promise<Dupe
     model: MODEL,
     contents: prompt,
     config: {
+      responseMimeType: 'application/json',
       responseSchema: {
         type: 'object',
         properties: {
@@ -31,21 +32,21 @@ export async function analyzeDupePage(scrapedPage: ProductDetails): Promise<Dupe
       },
     },
   });
-  const parsed = JSON.parse(response.text ?? '{}');
-  console.log("Dupe Analysis: ", parsed);
   try {
-    if (!parsed.copy || !parsed.price || !parsed.image) {
+    const parsed = JSON.parse(response.text ?? '{}');
+    console.log("Dupe Analysis: ", parsed);
+    if (!parsed.copy) {
       throw new Error('Missing expected keys in Gemini response');
     }
     return parsed;
   } catch (err) {
-    console.error(`Dupe Page analysis failed: ${scrapedPage}`, err instanceof Error ? err.message : err);
+    console.error("Dupe Page analysis failed: ", scrapedPage, err instanceof Error ? err.message : err);
     throw new Error('Failed to Analyze Dupe Page', { cause: err });
   }
 }
 
 export async function analyzeFragranceWithGemini(scrapedData: ProductDetails): Promise<TargetAnalysis> {
-  const prompt = buildFrangrancePrompt(scrapedData.name, scrapedData.text, scrapedData.image, scrapedData.price);
+  const prompt = buildFragrancePrompt(scrapedData.name, scrapedData.text, scrapedData.image, scrapedData.price);
   const response = await ai.models.generateContent({
     model: MODEL,
     contents: prompt,
@@ -64,15 +65,15 @@ export async function analyzeFragranceWithGemini(scrapedData: ProductDetails): P
       },
     },
   });
-  const parsed = JSON.parse(response.text ?? '{}');
-  console.log("Fragrance Analysis: ", parsed);
   try {
-    if (!parsed.name || !parsed.category || !parsed.copy || !parsed.price || !parsed.image) {
+    const parsed = JSON.parse(response.text ?? '{}');
+    console.log("Fragrance Analysis: ", parsed);
+    if (!parsed.name || !parsed.category || !parsed.copy) {
       throw new Error('Missing expected keys in Gemini response');
     }
     return parsed;
   } catch (err) {
-    console.error(`Fragrance analysis failed: ${scrapedData}`, err instanceof Error ? err.message : err);
+    console.error("Fragrance analysis failed: ", scrapedData, err instanceof Error ? err.message : err);
     throw new Error('Failed to Analyze Fragrance', { cause: err });
   }
 }

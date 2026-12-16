@@ -16,7 +16,7 @@ export const buildDupePrompt = (text: string, image: string | null): string => `
     Candidate image: ${image}
 `;
 
-export const buildFrangrancePrompt = (name: string, text: string, image: string | null, price: string | number | null): string => `
+export const buildFragrancePrompt = (name: string, text: string, image: string | null, price: string | number | null): string => `
     You are a fragrance analysis expert.
     Given the following fragrance information, do five things and respond STRICTLY in JSON format:
 
