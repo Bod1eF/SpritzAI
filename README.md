@@ -27,7 +27,7 @@ Based on a [project](https://github.com/paulleeisme06/CruzHacks2025) created for
 
 - [Node.js](https://nodejs.org/)
 - [Express.js](https://expressjs.com/)
-- [Puppeteer](https://pptr.dev/)
+- [Playwright](https://playwright.dev/)
 - [Gemini API](https://deepmind.google/technologies/gemini/)
 - [PostgreSQL](https://www.postgresql.org/)
 - [Docker](https://www.docker.com/)
