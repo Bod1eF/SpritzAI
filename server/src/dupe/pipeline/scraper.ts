@@ -1,5 +1,5 @@
-import { getBrowser, USER_AGENT, BLOCKED_RESOURCES } from './browser';
-import { ProductDetails, ProductPage } from '../types';
+import { getBrowser, USER_AGENT, BLOCKED_RESOURCES } from './browser.ts';
+import { ProductDetails, ProductPage } from '../types/index.ts';
 
 // Runs inside the page, so it must be self-contained (no outer-scope references).
 function extractFromPage(): ProductPage {

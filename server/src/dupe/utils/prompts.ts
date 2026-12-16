@@ -1,4 +1,4 @@
-import categories from './categories.json';
+import categories from './categories.json' with { type: 'json' };
 
 export const buildDupePrompt = (text: string, image: string | null): string => `
     You are a fragrance analysis expert.

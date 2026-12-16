@@ -8,7 +8,7 @@ import {
   HttpError,
   TargetAnalysis,
   ProductDetails,
-} from './types';
+} from './types/index.ts';
 
 // to-do: add fast path with URL parsing + parralellize
 export async function findDupes(url: unknown): Promise<FindDupesResponse> {
