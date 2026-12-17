@@ -1,3 +1,12 @@
+.container {
+  text-align: center;
+  font-size: clamp(20px, 3vw, 32px);
+  color: #000;
+  font-family: Playfair;
+  font-weight: bold;
+  margin-top: 50px;
+}
+
 .spinner {
   border: 8px solid #f3f3f3;
   border-top: 8px solid #4e73df;

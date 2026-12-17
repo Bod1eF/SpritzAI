@@ -1,5 +1,6 @@
-// Response shape: see FindDupesResponse in server/src/dupe/types/index.ts
-export async function fetchDupe(url) {
+import type { FindDupesResponse } from '../types';
+
+export async function fetchDupe(url: string): Promise<FindDupesResponse> {
   const response = await fetch('/api/v1/dupe/search', {
     method: 'POST',
     body: JSON.stringify({ url }),
