@@ -2,7 +2,7 @@
   "name": "fragrancefinder",
   "private": true,
   "scripts": {
-    "install:all": "npm install && npm install --prefix server && npm install --prefix app",
+    "install:all": "npm install && cd server && npm install && cd ../app && npm install",
 
     "db:up": "docker compose -f server/docker/docker-compose.yml up -d --wait",
     "db:down": "docker compose -f server/docker/docker-compose.yml down",

@@ -1,0 +1,28 @@
+.card {
+  border-radius: 20px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  padding: 20px;
+  flex: 1 1 400px;
+  max-width: 450px;
+}
+
+.target {
+  background: #fff;
+}
+
+.dupe {
+  background: #fff7f3;
+}
+
+.title {
+  font-family: Playfair;
+  font-size: 22px;
+  color: #333;
+}
+
+.image {
+  width: 100%;
+  border-radius: 12px;
+  margin-top: 10px;
+  margin-bottom: 15px;
+}

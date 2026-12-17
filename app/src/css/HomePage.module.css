@@ -1,0 +1,63 @@
+.page {
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+.background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+}
+
+.content {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding-bottom: 10vh;
+  text-align: center;
+}
+
+.logo {
+  composes: slideIn from './animations.module.css';
+  font-family: Playfair;
+  font-size: clamp(48px, 10vw, 128px);
+  font-weight: 700;
+  margin: 0;
+}
+
+.subtitle {
+  composes: slideIn from './animations.module.css';
+  font-family: Playfair;
+  font-size: clamp(18px, 3vw, 36px);
+  font-weight: 400;
+  margin-top: 1rem;
+}
+
+.error {
+  margin-top: 1rem;
+  color: #ff4d4f;
+  background: #fff3f3;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-family: Roboto;
+  font-size: 16px;
+  font-weight: 500;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+@keyframes fadeIn {
+  0% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
