@@ -21,7 +21,6 @@ Based on a [project](https://github.com/paulleeisme06/CruzHacks2025) created for
 
 - [React.js](https://reactjs.org/)
 - [React Router](https://reactrouter.com/)
-- [TailwindCSS](https://tailwindcss.com/)
 
 ### Backend
 
@@ -31,7 +30,6 @@ Based on a [project](https://github.com/paulleeisme06/CruzHacks2025) created for
 - [Gemini API](https://deepmind.google/technologies/gemini/)
 - [PostgreSQL](https://www.postgresql.org/)
 - [Docker](https://www.docker.com/)
-- [OpenAPI 3.0](https://swagger.io/specification/)
 
 ---
 
