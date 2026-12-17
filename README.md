@@ -2,7 +2,7 @@ Based on a [project](https://github.com/paulleeisme06/CruzHacks2025) created for
 
 # SpritzAI – Affordable Alternatives to Luxury Fragrances
 
-**SpritzAI** is a web app built to help users find affordable alternatives—or "dupes"—for high-end perfumes and colognes. Users simply paste the URL of a luxury fragrance product into the app, and it returns similar-smelling, budget-friendly options.
+**SpritzAI** is a web app built to help users find affordable alternatives, or "dupes," for high-end perfumes and colognes. Users simply paste the URL of a luxury fragrance product into the app, and it returns similar-smelling, budget-friendly options.
 
 ---
 
