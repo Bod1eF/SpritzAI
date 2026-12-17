@@ -1,6 +1,6 @@
-import React from 'react';
-import styles from '../css/SearchBar.module.css';
-import type { SearchBarProps } from '../types';
+import React from "react";
+import styles from "../css/SearchBar.module.css";
+import type { SearchBarProps } from "../types";
 
 const SearchBar = ({ value, onChange, onSubmit }: SearchBarProps) => (
   <div className={styles.container}>
@@ -11,7 +11,7 @@ const SearchBar = ({ value, onChange, onSubmit }: SearchBarProps) => (
       value={value}
       onChange={(e) => onChange(e.target.value)}
       onKeyDown={(e) => {
-        if (e.key === 'Enter') onSubmit();
+        if (e.key === "Enter") onSubmit();
       }}
     />
     <button className={styles.button} onClick={onSubmit}>
