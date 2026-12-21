@@ -22,10 +22,8 @@ app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDocument));
 
 RegisterRoutes(app);
 
-// Anything under /api that no route above answered
 app.use('/api', sendNotFound);
 
-// In dev the frontend may not be built, because Vite serves it instead
 if (existsSync(FRONTEND_DIR)) {
   app.use(express.static(FRONTEND_DIR));
   // Page loads go to React Router, which also treats the path as a product URL.
