@@ -80,5 +80,5 @@ npm run db:down    # stops and removes the database container
 
 ```bash
 npm run build      # builds server/dist and app/dist
-npm start          # serves the compiled backend from server/dist
+npm start          # serves the API and the built frontend on http://localhost:3001
 ```
