@@ -78,8 +78,6 @@ npm run db:down    # stops and removes the database container
 
 ### Production build
 
-`npm start` runs only the API, on port 3001. The frontend is built to `app/dist` and has to be hosted separately, with `/api` requests forwarded to the API.
-
 ```bash
 npm run build      # builds server/dist and app/dist
 npm start          # serves the compiled backend from server/dist
