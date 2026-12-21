@@ -5,7 +5,21 @@ export interface ProductDetails {
   price: string;
 }
 
-export type ProductPage = ProductDetails & { structured?: boolean; };
+// Raw values read from the DOM, before any interpretation
+export interface PageSnapshot {
+  url: string;
+  title: string;
+  heading: string;
+  metaTags: { property: string | null; name: string | null; content: string }[];
+  jsonLdBlocks: string[];
+  productImageUrl: string;
+  paragraphs: string[];
+  priceElementText: string;
+  mainText: string;
+}
+
+// Third-party schema.org data, so no field's shape can be trusted
+export type JsonLdNode = Record<string, any>;
 
 export interface Dupe {
   name: string;
