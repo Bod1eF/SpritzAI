@@ -35,22 +35,30 @@ Based on a [project](https://github.com/paulleeisme06/CruzHacks2025) created for
 
 ## Running the App
 
-**Prerequisites:** Node.js and Docker.
+**Prerequisites:** Node.js 20.19+ (20.x) or 22.12+, and Docker (must be running).
 
 ### First-time setup
 
 1. Install dependencies for the root, server, and app:
 
 ```bash
-   npm run install:all
+npm run install:all
 ```
 
-2. Create `server/.env`. The backend loads it via `dotenv` at startup, so both values are required:
+2. Download the Chromium build Playwright uses for scraping:
+
+```bash
+npx --prefix server playwright install chromium
+```
+
+3. Create `server/.env`. The backend loads it via `dotenv` at startup, so `DATABASE_URL` and `GEMINI_API_KEY` are required:
 
 ```env
-   DATABASE_URL=postgresql://postgres:password@localhost:5432/fragrancefinder
-   # API key for the Gemini model used to analyze fragrances (get one at https://aistudio.google.com/apikey):
-   GEMINI_API_KEY=your_gemini_api_key_here
+DATABASE_URL=postgresql://postgres:password@localhost:5432/fragrancefinder
+# API key for the Gemini model used to analyze fragrances (get one at https://aistudio.google.com/apikey):
+GEMINI_API_KEY=your_gemini_api_key_here
+# Optional, defaults to gemini-3.5-flash-lite:
+# GEMINI_MODEL=gemini-3.5-flash-lite
 ```
 
 ### Run locally
@@ -64,13 +72,13 @@ npm run dev
 ### Database
 
 ```bash
-npm run db:reset  
-npm run db:down   
+npm run db:reset   # recreates the database from schema.sql and data.sql
+npm run db:down    # stops and removes the database container
 ```
 
 ### Production build
 
 ```bash
-npm run build
+npm run build      # builds server/dist and app/dist
 npm start          # serves the compiled backend from server/dist
 ```
